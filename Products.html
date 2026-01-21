@@ -1,0 +1,53 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products</title>
+</head>
+<style>
+    .page-container {
+        max-width: 600px;
+        margin: 50px auto;
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        text-align: center;
+        font-family: Arial, sans-serif;
+    }
+    #logout {
+        padding: 10px 20px;
+        background-color: #f44336;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    #logout:hover {
+        background-color: #d32f2f;
+    }
+</style>
+<body>
+
+   <div class="page-container">
+  <h1>Products Page</h1>
+  <p id="welcome"></p>
+  <button id="logout">Logout</button>
+</div>
+
+  <script>
+    let userName= sessionStorage.getItem('userName');
+    let isloggedIn= sessionStorage.getItem('isLoggedIn');
+    if(isloggedIn!=="true"){
+        window.location.href = "index.html";
+    } else {
+        document.getElementById('welcome').textContent = `Welcome, ${userName}!`;
+    }
+    const logoutBtn = document.getElementById('logout');
+    logoutBtn.addEventListener('click', () => {
+        sessionStorage.clear();
+        window.location.href = "index.html";
+    });
+  </script>
+
+</body>
+</html>
